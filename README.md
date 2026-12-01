@@ -1,0 +1,2 @@
+# R08_MALAYSIA_StudentInteraction_PLAN_idea
+マレーシアに居ている間国際交流の計画（案）
