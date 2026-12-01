@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Malaysia School Exchange: 30-Min Japan Showcase</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans JP', sans-serif;
+            background-color: #f0f9ff;
+            color: #0f172a;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #7dd3fc;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #38bdf8;
+        }
+        .tab-active {
+            border-bottom: 3px solid #0284c7;
+            color: #0284c7;
+            font-weight: 700;
+        }
+        .glass-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-sky-100 selection:text-sky-900">
+
+    <!-- Top Navigation Bar -->
+    <header class="glass-header sticky top-0 z-40 border-b border-sky-100 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-sky-200">
+                    <i class="ph-fill ph-airplane-tilt text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-lg leading-tight text-slate-900" data-en="Malaysia Exchange Showcase" data-jp="マレーシア学校交流：30分日本文化ステージ">Malaysia Exchange Showcase</h1>
+                    <p class="text-xs text-sky-600 font-semibold" data-en="30-Minute Interactive Cultural Program" data-jp="全員参加型・30分間プログラム企画書">30-Minute Interactive Cultural Program</p>
+                </div>
+            </div>
+
+            <!-- Single-Click Language Toggle Button -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btn-lang-toggle" onclick="toggleLanguage()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 shadow-sm flex items-center gap-2" aria-label="Switch Language">
+                    <i class="ph-bold ph-translate text-base text-sky-600"></i>
+                    <span id="btn-lang-label">日本語に切り替える</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Summary Banner -->
+    <section class="bg-gradient-to-br from-white via-sky-50 to-blue-100 text-slate-900 py-8 sm:py-10 px-4 sm:px-6 lg:px-8 border-b border-sky-200/80">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div class="space-y-2.5 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-sky-200 text-sky-700 text-xs font-bold shadow-xs">
+                        <i class="ph-fill ph-sparkle text-sky-500"></i>
+                        <span data-en="Concept: 'Matsuri & Harmony' (Everyone on Stage!)" data-jp="コンセプト：「祭りと調和」〜全員が主役・会場一体型ステージ〜">Concept: "Matsuri & Harmony" (Everyone on Stage!)</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+                        <span class="lang-en block">30-Minute Interactive Japan Experience</span>
+                        <span class="lang-jp block">30分で日本の魅力を伝える！参加型文化パフォーマンス案</span>
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed pt-1">
+                        <span class="lang-en block">Designed so every single Japanese student has a role, while actively bringing Malaysian students on stage to laugh, move, and connect without needing complex English.</span>
+                        <span class="lang-jp block">英語が苦手でも大丈夫！日本の生徒全員に役割があり、マレーシアの生徒もステージに招いて一緒に盛り上がる構成です。</span>
+                    </p>
+                </div>
+
+                <!-- Quick Stats Card -->
+                <div class="bg-white/90 backdrop-blur-md border border-sky-200 rounded-2xl p-4 sm:p-5 flex sm:flex-col justify-around gap-4 shrink-0 shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                            <i class="ph-bold ph-timer text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-500 font-medium" data-en="Total Runtime" data-jp="合計時間">Total Runtime</div>
+                            <div class="font-extrabold text-lg text-slate-900">30:00 <span class="text-xs font-normal text-slate-500" data-en="min" data-jp="分">min</span></div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
+                            <i class="ph-bold ph-users-three text-xl"></i>
+                        </div>
+                        <div>
+                            <div class="text-xs text-slate-500 font-medium" data-en="Participation" data-jp="参加スタイル">Participation</div>
+                            <div class="font-bold text-sm text-slate-900" data-en="100% Group + Audience" data-jp="全員出演 ＋ 現地生徒参加">100% Group + Audience</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual 30-Minute Timeline Bar -->
+            <div class="mt-8 bg-white/80 p-4 rounded-2xl border border-sky-200/80 shadow-xs">
+                <div class="flex justify-between text-xs text-sky-800 mb-2 font-bold">
+                    <span data-en="0:00 Start" data-jp="0:00 スタート">0:00 Start</span>
+                    <span data-en="15:00 Halfway" data-jp="15:00 折り返し">15:00 Halfway</span>
+                    <span data-en="30:00 Finale" data-jp="30:00 フィナーレ">30:00 Finale</span>
+                </div>
+                <div class="w-full h-4 bg-sky-100 rounded-full overflow-hidden flex p-0.5 gap-0.5 shadow-inner" id="timeline-bar">
+                    <!-- Populated via JS -->
+                </div>
+                <div class="flex flex-wrap gap-2.5 mt-3 text-xs" id="timeline-legend">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- View Navigation Tabs -->
+    <div class="bg-white border-b border-sky-100 sticky top-16 z-30 shadow-2xs">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex overflow-x-auto no-scrollbar">
+            <button onclick="switchTab('schedule')" id="tab-schedule" class="tab-active py-4 px-4 sm:px-6 text-sm whitespace-nowrap flex items-center gap-2 transition-colors">
+                <i class="ph-bold ph-list-numbers text-lg"></i>
+                <span data-en="1. 30-Min Schedule" data-jp="1. タイムスケジュール">1. 30-Min Schedule</span>
+            </button>
+            <button onclick="switchTab('roles')" id="tab-roles" class="py-4 px-4 sm:px-6 text-sm font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-2 transition-colors">
+                <i class="ph-bold ph-user-circle-check text-lg"></i>
+                <span data-en="2. Student Roles & Inclusion" data-jp="2. 全員の役割分担">2. Student Roles & Inclusion</span>
+            </button>
+            <button onclick="switchTab('checklist')" id="tab-checklist" class="py-4 px-4 sm:px-6 text-sm font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-2 transition-colors">
+                <i class="ph-bold ph-suitcase-rolling text-lg"></i>
+                <span data-en="3. Packing & Prep List" data-jp="3. 持ち物・準備リスト">3. Packing & Prep List</span>
+            </button>
+            <button onclick="switchTab('timer')" id="tab-timer" class="py-4 px-4 sm:px-6 text-sm font-medium text-slate-600 hover:text-slate-900 whitespace-nowrap flex items-center gap-2 transition-colors">
+                <i class="ph-bold ph-stopwatch text-lg"></i>
+                <span data-en="4. Rehearsal Timer" data-jp="4. 練習用タイマー">4. Rehearsal Timer</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- TAB 1: 30-MIN SCHEDULE -->
+        <div id="view-schedule" class="space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white border border-sky-200 rounded-2xl p-4 shadow-xs">
+                <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="ph-fill ph-lightbulb text-xl"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-sky-950 text-sm">
+                            <span class="lang-en">Teacher's Pacing Tip: Parallel Action!</span>
+                            <span class="lang-jp">進行のコツ：同時進行で飽きさせない！</span>
+                        </h3>
+                        <p class="text-xs text-slate-600 mt-1">
+                            <span class="lang-en block">Notice how Calligraphy happens alongside Martial Arts/Quiz! This avoids "dead air" while someone writes slowly, and keeps the stage visually rich.</span>
+                            <span class="lang-jp block">書道パフォーマンスを武道やクイズと同時進行させることで、待ち時間をなくし、ステージ上を常に華やかに保ちます。</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Program Cards Container -->
+            <div id="program-cards" class="space-y-5">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+
+        <!-- TAB 2: STUDENT ROLES & INCLUSION -->
+        <div id="view-roles" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-sky-100 p-6 shadow-sm">
+                <h3 class="text-xl font-extrabold text-slate-900">
+                    <span class="lang-en block">How Every Student Participates (Zero Benchwarmers!)</span>
+                    <span class="lang-jp block">全員参加の仕組み（見学だけの生徒を作らない工夫）</span>
+                </h3>
+                <p class="text-sm text-slate-600 mt-2">
+                    <span class="lang-en block">Even shy students or those not confident in English have vital, visible roles. Here is how to divide your group:</span>
+                    <span class="lang-jp block">英語が苦手な生徒や恥ずかしがり屋の生徒でも輝ける役割分担です。グループ内で担当を決めましょう。</span>
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mt-6" id="roles-grid">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+
+            <!-- Cultural Sensitivity & Malaysia Tips -->
+            <div class="bg-white border border-sky-200 rounded-2xl p-6 shadow-sm">
+                <div class="flex items-center gap-2.5 text-sky-900 font-extrabold text-lg mb-4">
+                    <div class="w-9 h-9 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center">
+                        <i class="ph-fill ph-globe-hemisphere-east text-xl"></i>
+                    </div>
+                    <span data-en="Malaysia Cultural Etiquette & Engagement Tips" data-jp="マレーシアの学校交流・ワンポイントアドバイス">Malaysia Cultural Etiquette & Engagement Tips</span>
+                </div>
+                <ul class="space-y-3.5 text-sm text-slate-700">
+                    <li class="flex items-start gap-2.5 bg-sky-50/60 p-3.5 rounded-xl border border-sky-100">
+                        <i class="ph-bold ph-check-circle text-sky-600 text-lg shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="lang-en"><strong class="text-slate-900">Halal & Snack Prizes: </strong>If giving Japanese snacks as quiz prizes, make sure they are Halal-certified or stick to non-food items (Origami, Japanese stationery, stickers).</span>
+                            <span class="lang-jp"><strong class="text-slate-900">景品の注意：</strong>マレーシアはイスラム教徒の生徒が多いため、お菓子よりも「折り紙・和柄の文房具・シール」などを景品にするのが安心で喜ばれます。</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2.5 bg-sky-50/60 p-3.5 rounded-xl border border-sky-100">
+                        <i class="ph-bold ph-check-circle text-sky-600 text-lg shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="lang-en"><strong class="text-slate-900">Use Malay Greetings: </strong>Starting with <em>"Apa khabar!"</em> (How are you?) and ending with <em>"Terima kasih!"</em> (Thank you!) will instantly win over the entire school.</span>
+                            <span class="lang-jp"><strong class="text-slate-900">マレー語の挨拶：</strong>最初に「アパ・カバール！（元気ですか？）」、最後に「テリマ・カシ！（ありがとう！）」を入れると会場が一気に盛り上がります。</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2.5 bg-sky-50/60 p-3.5 rounded-xl border border-sky-100">
+                        <i class="ph-bold ph-check-circle text-sky-600 text-lg shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="lang-en"><strong class="text-slate-900">Physical & Visual Humor: </strong>Malaysian students are generally very warm, energetic, and responsive! Big gestures, loud "Kiai" shouts, and upbeat music work much better than long speeches.</span>
+                            <span class="lang-jp"><strong class="text-slate-900">視覚と体で伝える：</strong>マレーシアの生徒はとても明るくノリが良いです！長い英語の説明よりも、大きなジェスチャー、武道の気合、アップテンポな音楽が効果的です。</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- TAB 3: PACKING & PREP LIST -->
+        <div id="view-checklist" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-sky-100 p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-sky-100">
+                    <div>
+                        <h3 class="text-xl font-extrabold text-slate-900">
+                            <span class="lang-en block">Luggage-Friendly Packing & Prep Checklist</span>
+                            <span class="lang-jp block">スーツケースに入る！準備・持ち物チェックリスト</span>
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                            <span class="lang-en block">Everything selected here is lightweight and airline-friendly (no heavy wooden swords needed!).</span>
+                            <span class="lang-jp block">飛行機で運びやすい軽量アイテムを中心に厳選しています。クリックしてチェックできます。</span>
+                        </p>
+                    </div>
+                    <button onclick="resetChecklist()" class="self-start sm:self-center px-3.5 py-2 text-xs font-bold text-sky-700 bg-sky-50 hover:bg-sky-100 border border-sky-200 rounded-xl transition-colors flex items-center gap-1.5">
+                        <i class="ph-bold ph-arrow-counter-clockwise"></i>
+                        <span data-en="Reset" data-jp="リセット">Reset</span>
+                    </button>
+                </div>
+
+                <!-- Progress Bar -->
+                <div class="my-4">
+                    <div class="flex justify-between text-xs font-bold text-sky-900 mb-1.5">
+                        <span data-en="Preparation Progress" data-jp="準備完了率">Preparation Progress</span>
+                        <span id="checklist-percent">0%</span>
+                    </div>
+                    <div class="w-full h-3 bg-sky-100 rounded-full overflow-hidden">
+                        <div id="checklist-bar" class="h-full bg-gradient-to-r from-sky-400 to-blue-600 transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <div id="checklist-items" class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: REHEARSAL TIMER -->
+        <div id="view-timer" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl border border-sky-100 p-6 sm:p-8 shadow-sm text-center max-w-2xl mx-auto">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold mb-3" data-en="Live Rehearsal Tool" data-jp="通し練習用タイマー">Live Rehearsal Tool</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900" id="timer-current-segment">1. Energetic Entrance & Leader's Speech</h3>
+
+                <!-- Big Clock (Bright Sky Theme) -->
+                <div class="my-8 py-7 px-4 bg-gradient-to-b from-sky-50 to-blue-100/70 border border-sky-200 text-slate-900 rounded-3xl shadow-inner relative overflow-hidden">
+                    <div class="text-xs uppercase tracking-widest text-sky-700 font-bold mb-1" data-en="Elapsed Time (Target: 30:00)" data-jp="経過時間（目標：30分00秒）">Elapsed Time (Target: 30:00)</div>
+                    <div id="timer-display" class="text-5xl sm:text-7xl font-black tracking-tight font-mono text-sky-600">00:00</div>
+                    <div class="mt-3 text-xs font-semibold text-slate-600" id="timer-segment-window">Target Window: 0:00 – 3:00 (3 min)</div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button id="btn-timer-toggle" onclick="toggleTimer()" class="px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-sky-200 transition-all">
+                        <i class="ph-fill ph-play text-lg" id="icon-timer-toggle"></i>
+                        <span id="text-timer-toggle" data-en="Start Rehearsal" data-jp="練習スタート">Start Rehearsal</span>
+                    </button>
+                    <button onclick="resetTimer()" class="px-5 py-3.5 rounded-xl bg-white hover:bg-sky-50 text-slate-700 border border-sky-200 font-bold text-sm flex items-center gap-2 transition-all">
+                        <i class="ph-bold ph-arrow-counter-clockwise text-lg text-sky-600"></i>
+                        <span data-en="Reset" data-jp="リセット">Reset</span>
+                    </button>
+                </div>
+
+                <!-- Quick Jump to Segment -->
+                <div class="mt-8 pt-6 border-t border-sky-100 text-left">
+                    <div class="text-xs font-bold text-sky-800 uppercase tracking-wider mb-3" data-en="Jump to Segment:" data-jp="パートへジャンプ：">Jump to Segment:</div>
+                    <div id="timer-jump-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-sky-100 py-6 px-4 text-center text-xs text-slate-500">
+        <p data-en="Have an unforgettable exchange trip in Malaysia! 🇯🇵 🤝 🇲🇾" data-jp="マレーシアでの国際交流が素晴らしい思い出になりますように！ 🇯🇵 🤝 🇲🇾">Have an unforgettable exchange trip in Malaysia! 🇯🇵 🤝 🇲🇾</p>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-sky-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-2">
+        <i class="ph-fill ph-check-circle text-sky-300 text-lg"></i>
+        <span id="toast-msg">Copied!</span>
+    </div>
+
+    <script>
+        // --- DATA: 30-MINUTE PROGRAM (Bright Sky/Ocean Color Palette) ---
+        const programData = [
+            {
+                id: 1,
+                startMin: 0,
+                endMin: 3,
+                durationEn: "3 min",
+                durationJp: "3分",
+                color: "bg-sky-500",
+                badgeBg: "bg-sky-100 text-sky-800",
+                icon: "ph-megaphone",
+                titleEn: "1. Energetic Entrance & Leader's Speech",
+                titleJp: "1. 元気な入場＆リーダー挨拶",
+                whoEn: "All Students + Team Leader",
+                whoJp: "全員 ＋ チームリーダー",
+                descEn: "All Japanese students march in with rhythmic claps or 'Wasshoi!' festival shouts. Team leader gives a punchy 90-second speech starting with 'Apa khabar!' (How are you in Malay?), introduces the school, and introduces the theme.",
+                descJp: "全員で手拍子や「わっしょい！」の掛け声とともに入場。リーダーがマレー語の「アパ・カバール！（元気ですか？）」から始まる90秒の短いスピーチで学校とテーマを紹介します。",
+                interactiveEn: "Call & Response: Teach the Malaysian students to shout 'Konnichiwa!' together on the count of 3.",
+                interactiveJp: "コール＆レスポンス：現地の生徒全員と一緒に「せーの、こんにちは！」と大声で挨拶します。",
+                scriptEn: "\"Apa khabar! We are from [School Name] in Japan. Today, we want to share Japanese energy with you! When we count 1-2-3, please shout 'KONNICHIWA!'\"",
+                scriptJp: "「アパ・カバール！日本の〇〇高校から来ました。今日は日本のエネルギーを届けます！1・2・3の合図で『こんにちは！』と叫んでください！」"
+            },
+            {
+                id: 2,
+                startMin: 3,
+                endMin: 10,
+                durationEn: "7 min",
+                durationJp: "7分",
+                color: "bg-blue-600",
+                badgeBg: "bg-blue-100 text-blue-800",
+                icon: "ph-sword",
+                titleEn: "2. Martial Arts Showcase + Live Calligraphy (Parallel!)",
+                titleJp: "2. 武道演武 ＋ 巨大書道パフォーマンス（同時進行）",
+                whoEn: "Martial Arts Team (4-6) + Calligraphy Team (3-4)",
+                whoJp: "武道チーム（4〜6名）＋ 書道チーム（3〜4名）",
+                descEn: "On the left/back of the stage, the Calligraphy team writes a giant Kanji like '絆' (Kizuna - Bond) or '友' (Friend) on large paper to dramatic Taiko drum music. Center stage: Kendo, Karate, or Judo students demonstrate crisp forms (Kata) and loud Kiai shouts.",
+                descJp: "ステージ後方では和太鼓のBGMに乗せて書道チームが大きな紙に「絆」や「友」を揮毫。中央では剣道・空手・柔道などの経験者が迫力ある型（カタ）と気合を披露します。",
+                interactiveEn: "Invite 3-4 Malaysian students on stage! Teach them a basic Karate punch/block or Kendo 'Men!' strike using soft foam/newspaper shinai, and let them stamp a red Hanko on the calligraphy.",
+                interactiveJp: "マレーシアの生徒3〜4名をステージへ招待！空手の突きや新聞紙の竹刀で剣道の「メーン！」を体験してもらい、最後に完成した書道作品に赤いハンコ（落款）を押してもらいます。",
+                scriptEn: "\"Look at the big Kanji—it means 'BOND'. Now, who wants to try a Samurai strike? Shout 'MEN!' as loud as you can!\"",
+                scriptJp: "「後ろの大きな漢字は『絆』という意味です。さあ、サムライの打ち込みに挑戦したい人はいますか？大きな声で『メーン！』と叫ぼう！」"
+            },
+            {
+                id: 3,
+                startMin: 10,
+                endMin: 17,
+                durationEn: "7 min",
+                durationJp: "7分",
+                color: "bg-cyan-500",
+                badgeBg: "bg-cyan-100 text-cyan-800",
+                icon: "ph-question",
+                titleEn: "3. Action & Gesture Japan Quiz (Stand-Up Game)",
+                titleJp: "3. 全員参加！ジェスチャー＆〇✕日本クイズ",
+                whoEn: "Quiz MCs (2) + Actor Students (All remaining)",
+                whoJp: "クイズ司会（2名）＋ ジェスチャー役（その他全員）",
+                descEn: "Instead of boring slides, Japanese students act out the quiz! Example: Act out eating Ramen loudly (Is slurping polite in Japan? YES!), or act out bowing angles. Everyone in the gym plays by making a big 'O' (circle) or 'X' (cross) with their arms.",
+                descJp: "スライドを読むだけでなく、日本の生徒が体を使って出題！例：ラーメンを音を立ててすする演技（「日本で音を立てて食べるのはマナー違反？〇か✕か？」）。会場全員が腕で「〇」か「✕」を作って参加します。",
+                interactiveEn: "100% Audience Participation! Eliminate or award points until 5 Malaysian winners remain on stage to receive Origami prizes.",
+                interactiveJp: "会場全員が腕で〇✕を作る参加型！勝ち残った現地の生徒5名に、日本の生徒が折った折り紙や和風グッズをプレゼントします。",
+                scriptEn: "\"Watch our actors! In Japan, making loud slurping sounds when eating noodles is rude. Circle (O) for True, Cross (X) for False!\"",
+                scriptJp: "「演技に注目！日本で麺を音を立ててすするのはマナー違反である。〇か✕か、腕で作ってください！」"
+            },
+            {
+                id: 4,
+                startMin: 17,
+                endMin: 22,
+                durationEn: "5 min",
+                durationJp: "5分",
+                color: "bg-teal-500",
+                badgeBg: "bg-teal-100 text-teal-800",
+                icon: "ph-hand-fist",
+                titleEn: "4. Giant 'Janken' (Rock-Paper-Scissors) Train",
+                titleJp: "4. 会場巻き込み！じゃんけん列車（Janken Train）",
+                whoEn: "All Japanese Students + Malaysian Students",
+                whoJp: "日本の生徒全員 ＋ マレーシアの生徒たち",
+                descEn: "Teach 'Saisho wa Gu, Janken Pon!' in 30 seconds. Japanese students spread out into the audience/floor and play Janken with Malaysian students. Whoever loses holds onto the winner's shoulders, forming long cheering 'trains' across the hall!",
+                descJp: "「最初はグー、じゃんけんポン！」を30秒でレクチャー。日本の生徒が客席エリアに散らばり、マレーシアの生徒とじゃんけん！負けたら勝者の肩に掴まり、会場中に長い「じゃんけん列車」を作ります。",
+                interactiveEn: "Breaks all physical barriers! Students laugh, cheer, and end up shoulder-to-shoulder with Malaysian peers.",
+                interactiveJp: "客席とステージの壁が一瞬でなくなる鉄板ゲーム！肩を組んで笑い合うことで一気に仲良くなれます。",
+                scriptEn: "\"Show me a rock! Repeat after me: 'Saisho wa Gu, Janken Pon!' If you lose, hold the winner's shoulders!\"",
+                scriptJp: "「グーを出して！一緒に言ってみよう『最初はグー、じゃんけんポン！』負けたら勝った人の肩に掴まってね！」"
+            },
+            {
+                id: 5,
+                startMin: 22,
+                endMin: 28,
+                durationEn: "6 min",
+                durationJp: "6分",
+                color: "bg-indigo-500",
+                badgeBg: "bg-indigo-100 text-indigo-800",
+                icon: "ph-music-notes",
+                titleEn: "5. Finale Dance: 'Soran Bushi' + Easy Chorus",
+                titleJp: "5. フィナーレダンス：「南中ソーラン」＆簡単振り付け",
+                whoEn: "Everyone (Full Group Finale)",
+                whoJp: "全員参加（クライマックス）",
+                descEn: "Perform an energetic 3-minute Soran Bushi (or upbeat J-Pop/Anime dance like Yoasobi/Creepy Nuts). Pause halfway for 60 seconds to teach the Malaysian students the simple 'Dokkoisho! Soran! Soran!' fishing net pull move, then dance the finale together!",
+                descJp: "力強い「南中ソーラン」（または話題のJ-POP・アニメダンス）を披露！途中で1分だけストップし、マレーシアの生徒に「どっこいしょ！ソーラン！」の簡単な振り付けを教えて、最後は会場全員で踊ります。",
+                interactiveEn: "Everyone dances together! High-energy, unforgettable climax.",
+                interactiveJp: "会場全員で掛け声を合わせて踊る、最高のクライマックスです！",
+                scriptEn: "\"Pull the fishing net with us! Shout 'DOKKOISHO! DOKKOISHO!' Ready? Music start!\"",
+                scriptJp: "「一緒に網を引くポーズをしよう！『どっこいしょ！どっこいしょ！』と叫んでね！ミュージックスタート！」"
+            },
+            {
+                id: 6,
+                startMin: 28,
+                endMin: 30,
+                durationEn: "2 min",
+                durationJp: "2分",
+                color: "bg-sky-700",
+                badgeBg: "bg-sky-200 text-sky-900",
+                icon: "ph-camera",
+                titleEn: "6. Gift Presentation & Group Photo",
+                titleJp: "6. 記念品（書道作品）贈呈＆記念撮影",
+                whoEn: "All Students + Host School Principal/Rep",
+                whoJp: "全員 ＋ 現地校の代表者",
+                descEn: "Present the giant Calligraphy artwork ('絆' / Bond) created in Act 2 to the Malaysian school representative. Bow together, shout 'Terima Kasih!' (Thank you), and take a huge group photo with everyone.",
+                descJp: "パート2で書いた大きな書道作品（「絆」）をマレーシアの学校代表に贈呈します。全員でお辞儀をし、「テリマ・カシ！（ありがとう！）」と感謝を伝えて集合写真を撮ります。",
+                interactiveEn: "Leaves a lasting physical memento at their school.",
+                interactiveJp: "書いた書道作品がそのまま学校の記念品として残ります！",
+                scriptEn: "\"Please accept this calligraphy of 'BOND' as a symbol of our friendship. Terima Kasih!\"",
+                scriptJp: "「友情の証として、この『絆』の書を受け取ってください。テリマ・カシ（ありがとうございました）！」"
+            }
+        ];
+
+        // --- DATA: STUDENT ROLES ---
+        const rolesData = [
+            {
+                icon: "ph-microphone-stage",
+                color: "text-sky-600 bg-sky-100",
+                titleEn: "MCs & Quiz Hosts (2–3 students)",
+                titleJp: "司会・クイズ進行役（2〜3名）",
+                descEn: "Keep energy high, introduce each act using simple English phrases, and lead the O/X Quiz.",
+                descJp: "明るい声でプログラムを進行。難しい英語は使わず、短いフレーズと笑顔で会場を盛り上げます。"
+            },
+            {
+                icon: "ph-sword",
+                color: "text-blue-600 bg-blue-100",
+                titleEn: "Martial Arts & Demo Team (4–6 students)",
+                titleJp: "武道・伝統技チーム（4〜6名）",
+                descEn: "Club members (Kendo, Karate, Judo, Kendama, etc.) demonstrate skills and coach Malaysian volunteers on stage.",
+                descJp: "剣道・空手・柔道・けん玉などの経験者が技を披露し、ステージに上がった現地生徒に優しく教えます。"
+            },
+            {
+                icon: "ph-paint-brush-broad",
+                color: "text-cyan-700 bg-cyan-100",
+                titleEn: "Calligraphy Artists & Holders (3–4 students)",
+                titleJp: "書道パフォーマンス担当（3〜4名）",
+                descEn: "1–2 write the giant Kanji while 2 hold the paper steady and present it at the finale. Great for calm, focused students!",
+                descJp: "1〜2名が大筆で文字を書き、2名が紙を押さえてサポート。人前で話すのが苦手な生徒も輝ける役割です。"
+            },
+            {
+                icon: "ph-person-arms-spread",
+                color: "text-teal-700 bg-teal-100",
+                titleEn: "Quiz Actors & Sound Team (4–6 students)",
+                titleJp: "クイズ演技＆音響・道具係（4〜6名）",
+                descEn: "Act out funny Japanese school/food customs silently (charades style!) so no English fluency is required.",
+                descJp: "ラーメンをすする演技や学校のルールをパントマイム風に演じます。英語を話さずに笑いを取れる人気役です。"
+            },
+            {
+                icon: "ph-users-four",
+                color: "text-indigo-600 bg-indigo-100",
+                titleEn: "All-Hands Dance & Janken Leaders (100%)",
+                titleJp: "全員参加：ダンス＆じゃんけん隊長（全員）",
+                descEn: "Every single student dances in the Soran Bushi finale and goes into the audience to start Janken Trains.",
+                descJp: "フィナーレのダンスとじゃんけん列車は全員参加！一人ひとりがマレーシアの生徒と直接触れ合います。"
+            }
+        ];
+
+        // --- DATA: CHECKLIST ---
+        const checklistData = [
+            { id: "c1", en: "Large calligraphy paper (or roll of thick white paper) & washable black ink", jp: "書道用の大きな紙（模造紙・ロール紙）＆墨汁（水洗いできるもの）" },
+            { id: "c2", en: "Large calligraphy brush + red ink pad for the Hanko stamp", jp: "太筆 ＋ 落款（ハンコ）用の赤い朱肉・スタンプ台" },
+            { id: "c3", en: "Plastic drop cloth / newspaper (to protect the Malaysian school floor!)", jp: "レジャーシート・新聞紙（現地校の床を墨で汚さないための必須アイテム！）" },
+            { id: "c4", en: "O/X Quiz prompt cards (large visual signs with big pictures)", jp: "〇✕クイズ用の大きなフリップ（イラスト・写真多め）" },
+            { id: "c5", en: "Soft/rolled newspaper 'Shinai' or foam swords (safe for airport luggage & volunteers)", jp: "新聞紙で作った竹刀やスポンジ剣（飛行機に持ち込みやすく安全！）" },
+            { id: "c6", en: "USB drive + phone backup with offline MP3 music (Taiko drums & Soran Bushi)", jp: "BGM音源（和太鼓・ソーラン節）を入れたUSBメモリ＆スマホ（オフライン再生用）" },
+            { id: "c7", en: "30–50 handmade Origami prizes (Shuriken, Cranes, Samurai helmets)", jp: "景品用の手作り折り紙 30〜50個（手裏剣・鶴・兜など）" },
+            { id: "c8", en: "Happi coats or matching school t-shirts for a unified festival look", jp: "法被（はっぴ）またはお揃いの学校Tシャツ（一気に祭り感が出ます）" }
+        ];
+
+        // --- STATE ---
+        let currentLang = 'en'; // 'en' (All English) or 'jp' (All Japanese)
+        let checkedItems = JSON.parse(localStorage.getItem('malaysia_checklist') || '{}');
+        let timerSeconds = 0;
+        let timerInterval = null;
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTimeline();
+            renderProgramCards();
+            renderRoles();
+            renderChecklist();
+            renderTimerButtons();
+            applyLanguage();
+            updateTimerDisplay();
+        });
+
+        // --- SINGLE-CLICK LANGUAGE TOGGLE ---
+        function toggleLanguage() {
+            currentLang = (currentLang === 'en') ? 'jp' : 'en';
+            applyLanguage();
+            renderTimerButtons();
+            updateTimerDisplay();
+        }
+
+        function applyLanguage() {
+            // Update toggle button label
+            const btnLabel = document.getElementById('btn-lang-label');
+            if (currentLang === 'en') {
+                btnLabel.textContent = '日本語に切り替える';
+                document.documentElement.lang = 'en';
+            } else {
+                btnLabel.textContent = 'Switch to English';
+                document.documentElement.lang = 'ja';
+            }
+
+            // Update data-en / data-jp single elements
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.textContent = (currentLang === 'en') ? el.getAttribute('data-en') : el.getAttribute('data-jp');
+            });
+
+            // Toggle visibility for .lang-en and .lang-jp strictly (All English OR All Japanese)
+            document.querySelectorAll('.lang-en').forEach(el => {
+                el.style.display = (currentLang === 'en') ? '' : 'none';
+            });
+            document.querySelectorAll('.lang-jp').forEach(el => {
+                el.style.display = (currentLang === 'jp') ? '' : 'none';
+            });
+        }
+
+        // --- TABS ---
+        function switchTab(tabName) {
+            ['schedule', 'roles', 'checklist', 'timer'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const tabBtn = document.getElementById(`tab-${t}`);
+                tabBtn.classList.remove('tab-active');
+                tabBtn.classList.add('text-slate-600', 'font-medium');
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-600', 'font-medium');
+        }
+
+        // --- RENDER TIMELINE ---
+        function renderTimeline() {
+            const bar = document.getElementById('timeline-bar');
+            const legend = document.getElementById('timeline-legend');
+            bar.innerHTML = '';
+            legend.innerHTML = '';
+
+            programData.forEach(item => {
+                const mins = item.endMin - item.startMin;
+                const widthPercent = (mins / 30) * 100;
+
+                // Bar segment
+                const seg = document.createElement('div');
+                seg.style.width = `${widthPercent}%`;
+                seg.className = `${item.color} h-full first:rounded-l-full last:rounded-r-full transition-all hover:opacity-80 cursor-pointer`;
+                seg.title = `${item.startMin}:00-${item.endMin}:00 ${item.titleEn}`;
+                seg.onclick = () => {
+                    switchTab('schedule');
+                    document.getElementById(`card-${item.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+                };
+                bar.appendChild(seg);
+
+                // Legend pill
+                const pill = document.createElement('div');
+                pill.className = "flex items-center gap-1.5 text-slate-700 font-semibold bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-lg";
+                pill.innerHTML = `
+                    <span class="w-2.5 h-2.5 rounded-full ${item.color}"></span>
+                    <span data-en="${item.startMin}–${item.endMin}m" data-jp="${item.startMin}〜${item.endMin}分">${item.startMin}–${item.endMin}m</span>
+                `;
+                legend.appendChild(pill);
+            });
+        }
+
+        // --- RENDER PROGRAM CARDS ---
+        function renderProgramCards() {
+            const container = document.getElementById('program-cards');
+            container.innerHTML = '';
+
+            programData.forEach(item => {
+                const card = document.createElement('div');
+                card.id = `card-${item.id}`;
+                card.className = "bg-white rounded-2xl border border-sky-100 shadow-sm overflow-hidden hover:shadow-md hover:border-sky-200 transition-all";
+
+                card.innerHTML = `
+                    <div class="p-5 sm:p-6">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                            <div class="flex items-center gap-2.5">
+                                <span class="px-3 py-1 rounded-full text-xs font-extrabold ${item.badgeBg}">
+                                    <span class="lang-en">${item.startMin}:00 – ${item.endMin}:00 (${item.durationEn})</span>
+                                    <span class="lang-jp">${item.startMin}:00 〜 ${item.endMin}:00（${item.durationJp}）</span>
+                                </span>
+                                <span class="inline-flex items-center gap-1 text-xs font-semibold text-sky-800 bg-sky-50 border border-sky-100 px-2.5 py-1 rounded-lg">
+                                    <i class="ph-bold ph-users text-sky-600"></i>
+                                    <span class="lang-en">${item.whoEn}</span>
+                                    <span class="lang-jp">${item.whoJp}</span>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-11 h-11 rounded-xl ${item.color} text-white flex items-center justify-center shrink-0 shadow-sm mt-0.5">
+                                <i class="ph-bold ${item.icon} text-xl"></i>
+                            </div>
+                            <div class="space-y-2.5 flex-1">
+                                <h4 class="text-lg sm:text-xl font-extrabold text-slate-900">
+                                    <span class="lang-en block">${item.titleEn}</span>
+                                    <span class="lang-jp block">${item.titleJp}</span>
+                                </h4>
+
+                                <p class="text-sm text-slate-600 leading-relaxed">
+                                    <span class="lang-en block">${item.descEn}</span>
+                                    <span class="lang-jp block">${item.descJp}</span>
+                                </p>
+
+                                <!-- Interactive Highlight Box -->
+                                <div class="mt-3 bg-sky-50/80 border border-sky-200/80 rounded-xl p-3.5">
+                                    <div class="flex items-center gap-1.5 text-xs font-extrabold text-sky-700 uppercase tracking-wide mb-1">
+                                        <i class="ph-fill ph-handshake text-base text-sky-600"></i>
+                                        <span data-en="Audience Interaction (Malaysian Students)" data-jp="現地生徒との交流ポイント">Audience Interaction (Malaysian Students)</span>
+                                    </div>
+                                    <p class="text-xs sm:text-sm text-slate-800 font-medium">
+                                        <span class="lang-en block">${item.interactiveEn}</span>
+                                        <span class="lang-jp block">${item.interactiveJp}</span>
+                                    </p>
+                                </div>
+
+                                <!-- Sample MC Script -->
+                                <div class="mt-3 pt-3 border-t border-sky-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <div class="text-xs text-slate-600">
+                                        <span class="font-bold text-sky-900" data-en="MC Phrase: " data-jp="司会セリフ例：">MC Phrase: </span>
+                                        <span class="lang-en italic text-slate-700">${item.scriptEn}</span>
+                                        <span class="lang-jp text-slate-700">${item.scriptJp}</span>
+                                    </div>
+                                    <button onclick="copyText('${item.scriptEn.replace(/'/g, "\\'")}')" class="self-start sm:self-center shrink-0 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-sky-700 text-xs font-bold flex items-center gap-1.5 transition-colors">
+                                        <i class="ph-bold ph-copy"></i>
+                                        <span data-en="Copy English Phrase" data-jp="英語フレーズをコピー">Copy English Phrase</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // --- RENDER ROLES ---
+        function renderRoles() {
+            const grid = document.getElementById('roles-grid');
+            grid.innerHTML = '';
+
+            rolesData.forEach(role => {
+                const div = document.createElement('div');
+                div.className = "border border-sky-100 rounded-2xl p-5 hover:border-sky-300 transition-colors bg-sky-50/40";
+                div.innerHTML = `
+                    <div class="w-11 h-11 rounded-xl ${role.color} flex items-center justify-center mb-3">
+                        <i class="ph-bold ${role.icon} text-2xl"></i>
+                    </div>
+                    <h4 class="font-extrabold text-slate-900 text-base">
+                        <span class="lang-en block">${role.titleEn}</span>
+                        <span class="lang-jp block">${role.titleJp}</span>
+                    </h4>
+                    <p class="text-xs sm:text-sm text-slate-600 mt-2 leading-relaxed">
+                        <span class="lang-en block">${role.descEn}</span>
+                        <span class="lang-jp block">${role.descJp}</span>
+                    </p>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        // --- RENDER CHECKLIST ---
+        function renderChecklist() {
+            const container = document.getElementById('checklist-items');
+            container.innerHTML = '';
+
+            let checkedCount = 0;
+
+            checklistData.forEach(item => {
+                const isChecked = !!checkedItems[item.id];
+                if (isChecked) checkedCount++;
+
+                const label = document.createElement('label');
+                label.className = `flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${
+                    isChecked ? 'bg-sky-50/80 border-sky-200' : 'bg-white border-sky-100 hover:bg-sky-50/40'
+                }`;
+
+                label.innerHTML = `
+                    <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCheck('${item.id}')" class="mt-1 w-4 h-4 rounded text-sky-600 focus:ring-sky-500 border-sky-300">
+                    <div class="text-sm ${isChecked ? 'line-through text-slate-400' : 'text-slate-800'}">
+                        <span class="lang-en block font-medium">${item.en}</span>
+                        <span class="lang-jp block font-medium">${item.jp}</span>
+                    </div>
+                `;
+                container.appendChild(label);
+            });
+
+            const percent = Math.round((checkedCount / checklistData.length) * 100);
+            document.getElementById('checklist-percent').textContent = `${percent}%`;
+            document.getElementById('checklist-bar').style.width = `${percent}%`;
+            applyLanguage();
+        }
+
+        function toggleCheck(id) {
+            checkedItems[id] = !checkedItems[id];
+            localStorage.setItem('malaysia_checklist', JSON.stringify(checkedItems));
+            renderChecklist();
+        }
+
+        function resetChecklist() {
+            checkedItems = {};
+            localStorage.removeItem('malaysia_checklist');
+            renderChecklist();
+        }
+
+        // --- REHEARSAL TIMER ---
+        function renderTimerButtons() {
+            const container = document.getElementById('timer-jump-buttons');
+            container.innerHTML = '';
+
+            programData.forEach(item => {
+                const btn = document.createElement('button');
+                btn.className = "p-3 rounded-xl border border-sky-100 bg-sky-50/40 hover:border-sky-400 hover:bg-sky-50 text-left transition-all flex items-center justify-between gap-2";
+                btn.onclick = () => {
+                    timerSeconds = item.startMin * 60;
+                    updateTimerDisplay();
+                };
+                const titleText = (currentLang === 'en') ? item.titleEn : item.titleJp;
+                btn.innerHTML = `
+                    <div class="text-xs font-bold text-slate-900 truncate">${titleText}</div>
+                    <span class="text-xs font-mono font-bold px-2 py-1 rounded bg-white border border-sky-200 text-sky-700 shrink-0">${item.startMin}:00</span>
+                `;
+                container.appendChild(btn);
+            });
+        }
+
+        function toggleTimer() {
+            const btn = document.getElementById('btn-timer-toggle');
+            const icon = document.getElementById('icon-timer-toggle');
+            const text = document.getElementById('text-timer-toggle');
+
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+                btn.className = "px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-sky-200 transition-all";
+                icon.className = "ph-fill ph-play text-lg";
+                text.setAttribute('data-en', 'Resume Rehearsal');
+                text.setAttribute('data-jp', '練習を再開');
+                text.textContent = (currentLang === 'en') ? 'Resume Rehearsal' : '練習を再開';
+            } else {
+                timerInterval = setInterval(() => {
+                    timerSeconds++;
+                    updateTimerDisplay();
+                }, 1000);
+                btn.className = "px-6 py-3.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-cyan-200 transition-all";
+                icon.className = "ph-fill ph-pause text-lg";
+                text.setAttribute('data-en', 'Pause');
+                text.setAttribute('data-jp', '一時停止');
+                text.textContent = (currentLang === 'en') ? 'Pause' : '一時停止';
+            }
+        }
+
+        function resetTimer() {
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+            timerSeconds = 0;
+            const btn = document.getElementById('btn-timer-toggle');
+            const icon = document.getElementById('icon-timer-toggle');
+            const text = document.getElementById('text-timer-toggle');
+            btn.className = "px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm flex items-center gap-2 shadow-md shadow-sky-200 transition-all";
+            icon.className = "ph-fill ph-play text-lg";
+            text.setAttribute('data-en', 'Start Rehearsal');
+            text.setAttribute('data-jp', '練習スタート');
+            text.textContent = (currentLang === 'en') ? 'Start Rehearsal' : '練習スタート';
+            updateTimerDisplay();
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(timerSeconds / 60);
+            const secs = timerSeconds % 60;
+            const display = document.getElementById('timer-display');
+            display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            // Color warning if over 30 mins
+            if (mins >= 30) {
+                display.className = "text-5xl sm:text-7xl font-black tracking-tight font-mono text-rose-500 animate-pulse";
+            } else {
+                display.className = "text-5xl sm:text-7xl font-black tracking-tight font-mono text-sky-600";
+            }
+
+            // Find current active segment
+            const currentSeg = programData.find(p => mins >= p.startMin && mins < p.endMin) || programData[programData.length - 1];
+            document.getElementById('timer-current-segment').textContent = (currentLang === 'en') ? currentSeg.titleEn : currentSeg.titleJp;
+            document.getElementById('timer-segment-window').textContent = (currentLang === 'en')
+                ? `Target Window: ${currentSeg.startMin}:00 – ${currentSeg.endMin}:00 (${currentSeg.durationEn})`
+                : `目安時間：${currentSeg.startMin}:00 〜 ${currentSeg.endMin}:00（${currentSeg.durationJp}）`;
+        }
+
+        // --- UTILITY: COPY TO CLIPBOARD ---
+        function copyText(text) {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast((currentLang === 'en') ? "Copied MC phrase to clipboard!" : "英語フレーズをコピーしました！");
+            } catch (err) {
+                showToast((currentLang === 'en') ? "Could not copy text." : "コピーできませんでした。");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
